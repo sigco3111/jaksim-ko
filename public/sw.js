@@ -11,10 +11,10 @@
  *   and runs bounded LRU garbage collection ONLY on unreferenced stale hashed assets.
  */
 
-const SCOPE = new URL(self.registration.scope).pathname;
+const SCOPE = self.registration?.scope ? new URL(self.registration.scope).pathname : '/';
 const localPath = pathname => pathname.startsWith(SCOPE) ? '/' + pathname.slice(SCOPE.length) : pathname;
-const IMMUTABLE_CACHE = 'jaksim-immutable-v1:' + SCOPE;
-const SHELL_CACHE = 'jaksim-shell-v1:' + SCOPE;
+const IMMUTABLE_CACHE = 'jaksim-immutable-v1' + (SCOPE === '/' ? '' : ':' + SCOPE);
+const SHELL_CACHE = 'jaksim-shell-v1' + (SCOPE === '/' ? '' : ':' + SCOPE);
 const MAX_IMMUTABLE_ENTRIES = 600;
 
 /** @type {Map<string, Set<string>>} clientId -> Set of pinned immutable pathnames */

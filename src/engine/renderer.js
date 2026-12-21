@@ -60,17 +60,17 @@ const showGlRecoveryBanner = (reason) => {
     zIndex: '99999', maxWidth: 'min(92vw, 380px)', padding: '14px 16px',
     background: 'rgba(14,18,16,0.94)', color: '#eef4f0',
     border: '1px solid rgba(139,199,170,0.38)', borderRadius: '12px',
-    fontFamily: 'system-ui, -apple-system, sans-serif', fontSize: '13px', lineHeight: '1.45',
+    fontFamily: 'var(--sans, system-ui), -apple-system, sans-serif', fontSize: '13px', lineHeight: '1.45',
     boxShadow: '0 10px 32px rgba(0,0,0,0.55)', backdropFilter: 'blur(8px)',
   });
   const title = document.createElement('div');
   title.style.fontWeight = '700';
   title.style.marginBottom = '6px';
-  title.textContent = 'Konteks WebGL terhenti sementara';
+  title.textContent = '그래픽 표시가 중단되었습니다';
   const desc = document.createElement('div');
   desc.style.opacity = '0.86';
   desc.style.marginBottom = '12px';
-  desc.textContent = reason || 'Memori grafis perangkat penuh. Muat ulang dalam Mode Ringan agar lancar.';
+  desc.textContent = reason || '그래픽 메모리가 부족할 수 있습니다. 가벼운 모드로 다시 열어 보세요.';
   const row = document.createElement('div');
   row.style.display = 'flex';
   row.style.gap = '8px';
@@ -89,13 +89,13 @@ const showGlRecoveryBanner = (reason) => {
     return b;
   };
   row.append(
-    mkBtn('Muat Mode Ringan', true, () => {
+    mkBtn('가벼운 모드로 열기', true, () => {
       try { sessionStorage.setItem('jaksim_gl_recover', '1'); } catch (_) {}
       const u = new URL(window.location.href);
       u.searchParams.set('mobile', 'lite');
       window.location.replace(u.toString());
     }),
-    mkBtn('Coba Lagi', false, () => {
+    mkBtn('다시 시도', false, () => {
       try { sessionStorage.setItem('jaksim_gl_recover', '1'); } catch (_) {}
       window.location.reload();
     })
@@ -135,7 +135,7 @@ canvas.addEventListener('webglcontextrestored', () => {
     }
     return;
   }
-  showGlRecoveryBanner('Grafis pulih namun tetap dijeda untuk mencegah reload berulang.');
+  showGlRecoveryBanner('그래픽 연결이 복구됐지만 반복 새로고침을 막기 위해 일시 정지했습니다.');
 }, false);
 const scene = new THREE.Scene();
 const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 1200, 10400);

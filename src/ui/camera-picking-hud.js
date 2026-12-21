@@ -151,7 +151,7 @@ const _WAIT_CODE_LABELS = {
   SEATED_DINING: 'Seated dining',
   SEATED_REST: 'Seated / resting',
   RAIN_SHELTER: 'Sheltering from rain',
-  NAV_BLOCKED: 'Blocked',
+  NAV_BLOCKED: '차단됨',
   INJURED: 'Injured',
 };
 const _ROLE_LABELS = [
@@ -1543,7 +1543,7 @@ function _mountTipShell(container, targetKey, sig, icoSvg, iconColor, title, sub
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'tip-close';
-  closeBtn.setAttribute('aria-label', 'Close details');
+  closeBtn.setAttribute('aria-label', '상세 정보 닫기');
   closeBtn.textContent = '×';
   closeBtn.addEventListener('click', ev => { ev.stopPropagation(); unpin(); });
   hd.append(icoEl, titleWrap, closeBtn);
@@ -1583,7 +1583,7 @@ function renderEntityTipDOM(container, ent) {
       if (m.rows.length) body.appendChild(_buildDl(m.rows));
       if (m.blocked) {
         const box = document.createElement('div'); box.className = 'ci-alert';
-        const ht = document.createElement('div'); ht.className = 'ci-alert-t'; ht.textContent = 'Blocked';
+        const ht = document.createElement('div'); ht.className = 'ci-alert-t'; ht.textContent = '차단됨';
         const bRows = [['Obstacle', m.blocked.obstacle, false, true]];
         if (m.blocked.progress) bRows.push(['Progress', m.blocked.progress, true]);
         bRows.push(['Recovery', m.blocked.recovery, false, true]);
@@ -1682,7 +1682,7 @@ function _copyManifestJson(btnEl) {
     navigator.clipboard.writeText(text).then(() => {
       if (btnEl) {
         const prev = btnEl.textContent;
-        btnEl.textContent = 'Copied';
+        btnEl.textContent = '복사됨';
         setTimeout(() => { if (btnEl.isConnected) btnEl.textContent = prev; }, 1200);
       }
     }).catch(() => { console.info(text); });
@@ -1804,7 +1804,7 @@ function renderTipDOM(container, fi) {
       }
       sec.appendChild(zGrid);
       if (occModel.roles.length) {
-        const rt = document.createElement('div'); rt.className = 'ci-sub-t'; rt.textContent = 'Interior roles';
+        const rt = document.createElement('div'); rt.className = 'ci-sub-t'; rt.textContent = '실내 구역 용도';
         const rWrap = document.createElement('div'); rWrap.className = 'ci-roles';
         for (let i = 0; i < occModel.roles.length; i++) {
           const item = occModel.roles[i];
@@ -2150,7 +2150,7 @@ function onClick(sx, sy) {
   });
   const hb = $('#hovb');
   if (hb && !hb.dataset.ciTitle) {
-    hb.title = 'Inspect buildings, citizens & vehicles: hover or click (H)';
+    hb.title = '건물·시민·차량 정보: 마우스를 올리거나 클릭 (H)';
     hb.dataset.ciTitle = '1';
   }
   const setHov = on => {
@@ -2399,7 +2399,7 @@ function updateHUD() {
   needle.setAttribute('transform', `rotate(${(Math.atan2(bx - ax, -(by - ay)) * 180 / Math.PI).toFixed(1)} 22 22)`);
   const pOp = 1 - c.proj;
   if (pOp > 0.15) { const ppm = vpH / viewH(c.zoom), nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].find(v => v * ppm > 70) || 2000; sbar.style.width = (nice * ppm).toFixed(1) + 'px'; sval.textContent = nice >= 1000 ? nice / 1000 + ' km' : nice + ' m'; sbar.style.opacity = Math.max(0.2, pOp).toFixed(2); }
-  else { sval.textContent = 'Not to scale'; sbar.style.opacity = 0.2; }
+  else { sval.textContent = '축척 없음'; sbar.style.opacity = 0.2; }
   if (MOUSE.in) { const g = groundAt(MOUSE.x, MOUSE.y, _hudG); if (g) { if (U.uPush.value.z < 0.02) { MOUSE.gx = g.x; MOUSE.gz = g.z; } const [lo, la] = toLL(g.x, g.z); llEl.textContent = `${la.toFixed(5)}°, ${lo.toFixed(5)}°`; } }
 }
 $('#compass').addEventListener('click', () => { ctx.audio?.playUiTick?.('rot'); CAM.goal.yaw = Math.round((CAM.goal.yaw - Math.PI / 4) / (Math.PI * 2)) * Math.PI * 2 + Math.PI / 4; });
@@ -2430,7 +2430,7 @@ CITY_SCHED.dayMode = 1; CITY_SCHED.eventMode = 'none'; CITY_SCHED.update(ENV.hou
 {
   const schedBtn = $('#schedBtn'), schedCurveEl = $('#schedCurve');
   const schedLbl = $('#schedLbl'), schedSub = $('#schedSub'), schedIcon = $('#schedIcon');
-  const DAY_SHORT = ['Weekday', 'Friday', 'CFD'];
+  const DAY_SHORT = ['평일', '금요일', 'CFD'];
   function syncSchedButton(item) {
     if (!item) return;
     if (schedLbl) schedLbl.textContent = item.label;
@@ -2477,33 +2477,33 @@ CITY_SCHED.dayMode = 1; CITY_SCHED.eventMode = 'none'; CITY_SCHED.update(ENV.hou
 function setProj(v) {
   v = v ? 1 : 0; CAM.goal.proj = v;
   const b = $('#pjb'); if (b) b.setAttribute('aria-pressed', String(!!v));
-  const l = $('#pjLbl'); if (l) l.textContent = v ? 'Perspective' : 'Ortho';
+  const l = $('#pjLbl'); if (l) l.textContent = v ? '원근' : '직교';
 }
 $('#pjb').addEventListener('click', () => { const nv = CAM.goal.proj ? 0 : 1; ctx.audio?.playUiTick?.('proj', nv); setProj(nv); });
 const timeEl = $('#time'), clockEl = $('#clock'), phaseEl = $('#phase'), phaseIconEl = $('#phaseIcon'), phaseTxtEl = $('#phaseTxt'); ctx.state.PLAY = false;
 const fmt = h => { h = ((h % 24) + 24) % 24; const H = Math.floor(h), M = Math.floor((h - H) * 60); return String(H).padStart(2, '0') + ':' + String(M).padStart(2, '0'); };
 const phaseOf = h => {
-  if (h < 4.5) return 'Late night';
-  if (h < 6.5) return 'Dawn';
-  if (h < 10.5) return 'Morning';
-  if (h < 14.5) return 'Midday';
-  if (h < 17.6) return 'Afternoon';
-  if (h < 19.0) return 'Dusk';
-  return 'Night';
+  if (h < 4.5) return '늦은 밤';
+  if (h < 6.5) return '새벽';
+  if (h < 10.5) return '아침';
+  if (h < 14.5) return '한낮';
+  if (h < 17.6) return '오후';
+  if (h < 19.0) return '황혼';
+  return '밤';
 };
 const phaseCondOf = h => {
   const wd = CITY_SCHED.dayMode !== 2;
   const ev = CITY_SCHED.eventMode || 'none';
-  if (ev === 'ramadan' && h >= 2.5 && h < 4.8) return { key: 'jumat', title: 'Ramadan Sahur' };
-  if (ev === 'ramadan' && h >= 16.2 && h < 19.5) return { key: 'jumat', title: 'Ngabuburit & Buka Puasa' };
-  if (ev === 'ramadan' && h >= 19.5 && h < 21.2) return { key: 'jumat', title: 'Tarawih' };
-  if (ev === 'lebaran' && h >= 6.0 && h < 8.8) return { key: 'jumat', title: 'Shalat Idul Fitri' };
-  if (ev === 'gbk_match' && ((h >= 6.0 && h < 12.0) || (h >= 16.5 && h < 23.0))) return { key: 'rush', title: 'GBK Event Surge' };
-  if (ev === 'sat_nightlife' && (h >= 19.5 || h < 2.5)) return { key: 'rush', title: 'Jakarta Nightlife' };
-  if (CITY_SCHED.dayMode === 2 && h >= 6.0 && h < 10.0) return { key: 'cfd', title: 'Car Free Day (CFD)' };
-  if (wd && h >= 7.0 && h < 9.25) return { key: 'rush', title: 'Morning rush hour' };
-  if (CITY_SCHED.dayMode === 1 && h >= 11.2 && h < 13.4) return { key: 'jumat', title: 'Friday prayers' };
-  if (wd && h >= 17.0 && h < 19.5) return { key: 'rush', title: 'Evening rush hour' };
+  if (ev === 'ramadan' && h >= 2.5 && h < 4.8) return { key: 'jumat', title: '라마단 새벽 식사' };
+  if (ev === 'ramadan' && h >= 16.2 && h < 19.5) return { key: 'jumat', title: '이프타르 대기 및 저녁 식사' };
+  if (ev === 'ramadan' && h >= 19.5 && h < 21.2) return { key: 'jumat', title: '타라위 기도' };
+  if (ev === 'lebaran' && h >= 6.0 && h < 8.8) return { key: 'jumat', title: '이드 알피트르 예배' };
+  if (ev === 'gbk_match' && ((h >= 6.0 && h < 12.0) || (h >= 16.5 && h < 23.0))) return { key: 'rush', title: 'GBK 행사 혼잡' };
+  if (ev === 'sat_nightlife' && (h >= 19.5 || h < 2.5)) return { key: 'rush', title: '자카르타의 밤' };
+  if (CITY_SCHED.dayMode === 2 && h >= 6.0 && h < 10.0) return { key: 'cfd', title: '차 없는 날 (CFD)' };
+  if (wd && h >= 7.0 && h < 9.25) return { key: 'rush', title: '아침 출근 시간' };
+  if (CITY_SCHED.dayMode === 1 && h >= 11.2 && h < 13.4) return { key: 'jumat', title: '금요일 예배' };
+  if (wd && h >= 17.0 && h < 19.5) return { key: 'rush', title: '저녁 퇴근 시간' };
   return null;
 };
 const PHASE_COND_SVG = {
@@ -2548,7 +2548,7 @@ const CEL = { on: false, cur: 0, wipe: 0, dir: 1, t15: 0, loading: false };
 let _celSeq = 0;
 function syncCelUI(on) {
   const b = $('#celb'); if (b) b.setAttribute('aria-pressed', String(on));
-  const l = $('#celLbl'); if (l) l.textContent = CEL.loading ? 'Loading…' : (on ? 'Illustration' : 'Realism');
+  const l = $('#celLbl'); if (l) l.textContent = CEL.loading ? '불러오는 중…' : (on ? '일러스트' : '사실적');
 }
 async function setCel(on, inst = false) {
   on = !!on;

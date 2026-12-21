@@ -121,7 +121,7 @@ export function createSimSemanticsRuntime(initialData = null) {
     return ready.then(() => {
       const url = (am && typeof am.resolveUrl === 'function')
         ? am.resolveUrl(logicalPath)
-        : `/${logicalPath.replace(/^\/+/, '')}`;
+        : `${import.meta.env?.BASE_URL || '/'}${logicalPath.replace(/^\/+/, '')}`;
       return fetch(url).then((r) => (r && r.ok ? r.json() : null)).catch(() => null);
     }).then((json) => {
       if (json) hydrate(json);

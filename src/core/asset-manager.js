@@ -222,7 +222,7 @@ class AssetManager {
   resolveUrl(logicalPath) {
     const key = normalizeLogicalPath(logicalPath);
     const entry = this.manifest?.assets?.[key];
-    if (entry && entry.url) return entry.url;
+    if (entry && entry.url) return this.baseUrl + entry.url.replace(/^\/+/, '');
     return `${this.baseUrl}${key}`;
   }
 

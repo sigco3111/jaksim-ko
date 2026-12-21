@@ -48,7 +48,7 @@ export function initDom(ctx) {
     const el = $('#err');
     if (!el) return;
     el.style.display = 'block';
-    el.textContent = 'Terjadi kendala tampilan: ' + (e && e.message ? e.message : String(e));
+    el.textContent = '화면 표시 오류: ' + (e && e.message ? e.message : String(e));
   };
   window.addEventListener('error', e => showErr(e.error || e.message));
 
@@ -76,18 +76,9 @@ export function initDom(ctx) {
 
   const LQUIP = (() => {
     const L = [
-      'Memuat kemacetan Jakarta…', 'Menyusun polusi Jakarta…', 'Menggali lubang galian yang sama, lagi…', 'Menyalakan klakson di lampu hijau…',
-      'Mengecor jalan yang baru dicor kemarin…', 'Menyebar ojol ngetem di depan stasiun…', 'Memasang baliho di setiap tiang…', 'Menghitung motor lawan arah…',
-      'Memanaskan aspal sampai 40°C…', 'Menyiapkan banjir kiriman dari Bogor…', 'Menunggu TransJakarta "5 menit lagi"…', 'Mengantre KRL jam lima sore…',
-      'Merapikan kabel semrawut di tiang listrik… gagal…', 'Sein kiri, belok kanan…', 'Menambah satu mal lagi di Sudirman…', 'Memasang polisi tidur tiap 10 meter…',
-      'Menyelipkan PKL di trotoar…', 'Mengatur ganjil-genap… pakai pelat kedua…', 'Menyetel AQI ke warna ungu…', 'Membangun flyover yang ujungnya macet juga…',
-      'Mencari parkir di Thamrin…', 'Tukang parkir: "terus… terus… yak!"…', 'Menjadwalkan hujan tepat jam pulang kantor…', 'Mengukur macet dalam satuan episode podcast…',
-      'Menambal jalan pakai aspal sachet…', 'Menyalakan strobo mobil yang buru-buru…', 'Mengusir motor dari jalur busway… sebentar saja…', 'Menyelimuti Monas dengan kabut tipis…',
-      'Menyalakan lampu kantor sampai subuh…', 'Menjadwalkan rapat yang cukup lewat email…', 'Memasang CCTV yang menghadap langit…', 'Menjemur kucing di atas trotoar hangat…',
-      'Mengirim promo ojol jam dua pagi…', 'Memutar dangdut dari angkot sebelah…', 'Memperpanjang antrean kopi kekinian…', 'Lampu merah 3 menit, hijau 10 detik…',
-      'Menderetkan ruko yang semuanya jual pulsa…', 'Mendaftarkan Jakarta ke lomba kota paling sabar…', 'Mengalirkan Ciliwung… dan isinya…', 'Mengecat ulang zebra cross yang tak dihiraukan…',
-      'Memasang "jalan rusak, hati-hati" sejak 2009…', 'Menambah satu lajur, menambah dua ribu mobil…', 'Menyiapkan payung untuk ojek payung…', 'Memadatkan gang senggol…',
-      'Menghitung ulang pohon di trotoar… tinggal sedikit…', 'Mengatur jam berangkat: tetap telat…',
+      '자카르타 지도 데이터를 여는 중…', '모나스 위에 옅은 안개를 띄우는 중…',
+      '퇴근길 교통을 준비하는 중…', '고가 철도에 열차를 배치하는 중…',
+      '칠리웅강에 물을 채우는 중…', '빗구름을 모으는 중…',
     ];
     for (let i = L.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));

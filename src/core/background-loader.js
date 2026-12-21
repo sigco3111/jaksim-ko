@@ -39,24 +39,24 @@ export const CHECKPOINT_STORAGE_KEY = 'jaksim_load_checkpoint_v1';
  * Progress is strictly computed from completed work units, never animation frames.
  */
 export const BOOT_WORK_STAGES = Object.freeze([
-  Object.freeze({ id: 'osm_fetch_decode',     weight: 55,  label: 'Memuat data OSM…',                           gpu: false }),
-  Object.freeze({ id: 'prebaked_assets',      weight: 35,  label: 'Mendekode aset peta…',                       gpu: false }),
-  Object.freeze({ id: 'parcel_assets',        weight: 20,  label: 'Memuat graf persil…',                        gpu: false }),
-  Object.freeze({ id: 'ground_terrain',       weight: 30,  label: 'Menyusun medan & slab…',                     gpu: false }),
-  Object.freeze({ id: 'roads_rail',           weight: 55,  label: 'Jalan, trotoar & rel KAI/KRL…',              gpu: false }),
-  Object.freeze({ id: 'osm_buildings',        weight: 70,  label: 'Mengekstrusi bangunan OSM…',                 gpu: false }),
-  Object.freeze({ id: 'landmarks_core',       weight: 50,  label: 'Membangun landmark inti Jakarta…',           gpu: false }),
-  Object.freeze({ id: 'vegetation_bakes',     weight: 50,  label: 'Menumbuhkan vegetasi & medan angin…',        gpu: false }),
-  Object.freeze({ id: 'traffic_graph',        weight: 25,  label: 'Menyusun graf lalu lintas…',                 gpu: false }),
-  Object.freeze({ id: 'surface_maps',         weight: 15,  label: 'Menyiapkan peta permukaan…',                 gpu: false }),
-  Object.freeze({ id: 'atmosphere_sky_post',  weight: 20,  label: 'Menyiapkan langit, cuaca & pasca-proses…',   gpu: false }),
-  Object.freeze({ id: 'scene_setup_cold',     weight: 15,  label: 'Mengindeks sel & memori geometri…',          gpu: false }),
-  Object.freeze({ id: 'gpu_shader_compile',   weight: 80,  label: 'Menyiapkan shader GPU…',                     gpu: true  }),
-  Object.freeze({ id: 'stage1_central',       weight: 140, label: 'Membangun arsitektur Jakarta Pusat…',        gpu: false }),
-  Object.freeze({ id: 'stage1_world_life',    weight: 180, label: 'Menghidupkan jalan, transit & warga…',       gpu: false }),
-  Object.freeze({ id: 'stage1_shaders',       weight: 40,  label: 'Mengompilasi shader detail kota…',           gpu: true  }),
-  Object.freeze({ id: 'opening_architecture', weight: 95,  label: 'Menyiapkan zona sekitar & parsel…',          gpu: true  }),
-  Object.freeze({ id: 'gpu_first_frame',      weight: 25,  label: 'Menyiapkan tampilan pertama…',               gpu: true  }),
+  Object.freeze({ id: 'osm_fetch_decode',     weight: 55,  label: 'OSM 지도 데이터 불러오는 중…',                           gpu: false }),
+  Object.freeze({ id: 'prebaked_assets',      weight: 35,  label: '지도 에셋 읽는 중…',                       gpu: false }),
+  Object.freeze({ id: 'parcel_assets',        weight: 20,  label: '필지 그래프 불러오는 중…',                        gpu: false }),
+  Object.freeze({ id: 'ground_terrain',       weight: 30,  label: '지형 배치 중…',                     gpu: false }),
+  Object.freeze({ id: 'roads_rail',           weight: 55,  label: '도로·보도·KAI/KRL 철도 준비 중…',              gpu: false }),
+  Object.freeze({ id: 'osm_buildings',        weight: 70,  label: 'OSM 건물 생성 중…',                 gpu: false }),
+  Object.freeze({ id: 'landmarks_core',       weight: 50,  label: '자카르타 랜드마크 생성 중…',           gpu: false }),
+  Object.freeze({ id: 'vegetation_bakes',     weight: 50,  label: '식생과 바람 데이터 준비 중…',        gpu: false }),
+  Object.freeze({ id: 'traffic_graph',        weight: 25,  label: '교통 그래프 구성 중…',                 gpu: false }),
+  Object.freeze({ id: 'surface_maps',         weight: 15,  label: '표면 지도 준비 중…',                 gpu: false }),
+  Object.freeze({ id: 'atmosphere_sky_post',  weight: 20,  label: '하늘·날씨·후처리 준비 중…',   gpu: false }),
+  Object.freeze({ id: 'scene_setup_cold',     weight: 15,  label: '공간 셀과 지오메트리 인덱싱 중…',          gpu: false }),
+  Object.freeze({ id: 'gpu_shader_compile',   weight: 80,  label: 'GPU 셰이더 준비 중…',                     gpu: true  }),
+  Object.freeze({ id: 'stage1_central',       weight: 140, label: '자카르타 중심부 건축물 생성 중…',        gpu: false }),
+  Object.freeze({ id: 'stage1_world_life',    weight: 180, label: '도로·교통·시민 시뮬레이션 준비 중…',       gpu: false }),
+  Object.freeze({ id: 'stage1_shaders',       weight: 40,  label: '도시 상세 셰이더 컴파일 중…',           gpu: true  }),
+  Object.freeze({ id: 'opening_architecture', weight: 95,  label: '주변 지역과 필지 준비 중…',          gpu: true  }),
+  Object.freeze({ id: 'gpu_first_frame',      weight: 25,  label: '첫 화면 준비 중…',               gpu: true  }),
 ]);
 
 export const TOTAL_BOOT_WORK_UNITS = BOOT_WORK_STAGES.reduce((acc, s) => acc + s.weight, 0);
@@ -141,7 +141,7 @@ export function createBackgroundLoadingPipeline(opts = {}) {
   let abortCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
 
   let activeStageId = null;
-  let activeLabel = stages[0]?.label || 'Memuat…';
+  let activeLabel = stages[0]?.label || '불러오는 중…';
   let maxProgress = 0;
   let completedWorkUnits = 0;
 

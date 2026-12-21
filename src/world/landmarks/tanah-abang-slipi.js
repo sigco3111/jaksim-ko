@@ -1,10 +1,8 @@
-import { runRegionalSlices } from './regional-slices.js';
 import { parkVehicle } from '../../sim/parked-cars.js';
 import * as THREE from 'three';
 import { civicKit } from './civic-kit.js';
 import { roofGear } from './roof-gear.js';
 import { flowerKit } from './street-lots.js';
-import { landmarkBox as box } from './landmark-box.js';
 import { tubeBetween } from '../arch/tectonic-kernel.js';
 import { buildPusenlis, buildTubunOffice } from './pusenlis-ks-tubun.js';
 import { put3DText } from './text-3d.js';
@@ -16,14 +14,24 @@ import { buildRusunKSTubun, initRusunKSTubunParcel, buildTubunTaxBlock, buildTub
 import { initSlipiHarapanKitaParcels } from './slipi-harapan-kita-parcels.js';
 
 export function initTanahAbangSlipi(ctx) {
-  return runRegionalSlices(ctx, emitTanahAbangSlipi(ctx));
+  // Keep the upstream generator's work order while sharing time with rendering.
+  return runRegionalSlices(emitTanahAbangSlipi(ctx));
+}
+
+async function runRegionalSlices(slices) {
+  let start = performance.now();
+  for (const _ of slices) {
+    if (performance.now() - start < 8) continue;
+    await new Promise(resolve => setTimeout(resolve, 0));
+    start = performance.now();
+  }
 }
 
 function* emitTanahAbangSlipi(ctx) {
   const { frame, hip, tris, quad, offR, safeInset, hollowParapet, polyLimasan, dominantWallAngle } = ctx.LK;
   const { REC, pts2 } = ctx;
   const {
-    LMK, OCC, WORLD_ANCHORS, addDet, archGlassPBR, archSolidPBR, cyl, edges, ext, goldM, lbGlow, matAndesite, matAplGlass, matBpGrn, matBrassPBR, matCoolGrey, matCourtBlue, matCourtGreen, matCyanGlass, matDarkCharc, matLeafD, matLeafL, matMaroon, matPullmanTeal, matSohoBladeGlass, matTerra, matWhiteClean, mkArchSign, placeSignOnEdge, putArchSign, scene, spbuBlu, spbuRed, spbuYel, spireM, stoneLM, tileM, w1Bronze, w1Champ, w1Green, w1PO, w1Pool, w1SkyGlass, woodLM
+    LMK, OCC, WORLD_ANCHORS, addDet, archGlassPBR, archSolidPBR, box, cyl, edges, ext, goldM, lbGlow, matAndesite, matAplGlass, matBpGrn, matBrassPBR, matCoolGrey, matCourtBlue, matCourtGreen, matCyanGlass, matDarkCharc, matLeafD, matLeafL, matMaroon, matPullmanTeal, matSohoBladeGlass, matTerra, matWhiteClean, mkArchSign, placeSignOnEdge, putArchSign, scene, spbuBlu, spbuRed, spbuYel, spireM, stoneLM, tileM, w1Bronze, w1Champ, w1Green, w1PO, w1Pool, w1SkyGlass, woodLM
   } = ctx;
 
   /* ---- Material PBR foto-referensi khusus koridor Tanah Abang – Petamburan – Bhayangkara – RS Pelni – Pejompongan – Slipi ---- */
@@ -84,12 +92,13 @@ function* emitTanahAbangSlipi(ctx) {
      1. PASAR TANAH ABANG SUPER-COMPLEX (BLOK A, BLOK B, BLOK C, BLOK F, PGMTA,
         MASJID AL-MA'MUR, SKYBRIDGES, UNDERPASS TANAH ABANG & DISTRICT CONTEXT)
      ============================================================================ */
-  yield* initTanahAbangCore(ctx, {
+  initTanahAbangCore(ctx, {
     matTaCream, matTaOrange, matTaDarkBronze, matRusunCoral, matBlackMarble,
     matAluSilver, matHarkitTeal, matPeninPeach, matCemLawn, matWaterBasin,
     makeLabelSign, longestEdges, pushOccRect,
   });
-  yield* initTanahAbangDistrict(ctx, {
+  yield;
+  initTanahAbangDistrict(ctx, {
     matTaCream, matTaLime, matTaOrange, matTaDarkBronze, matRusunCoral,
     matRusunMint, matRusunBlue, matBlackMarble, matAluSilver,
     matHarkitTeal, matPeninPeach, matCemLawn, matWaterBasin, matCourtBlue,

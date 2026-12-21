@@ -162,10 +162,10 @@ function _bootGuardGate() {
     const el = document.getElementById('err');
     if (el) {
       el.style.display = 'block';
-      el.textContent = 'JakSim berhenti otomatis: tab ini kehabisan memori dan ditutup browser ' + g.crashes + 'x berturut-turut, jadi kami tidak memuat ulang terus. ';
+      el.textContent = '메모리가 부족해 브라우저가 이 탭을 ' + g.crashes + '번 연속 닫았습니다. 자동 재실행을 중단했습니다. ';
       const a = document.createElement('a');
       const u = new URL(location.href); u.searchParams.set('bootguard', 'reset'); u.searchParams.set('mobile', 'lite');
-      a.href = u.toString(); a.textContent = 'Coba lagi (mode ringan)'; a.style.color = 'inherit';
+      a.href = u.toString(); a.textContent = '다시 시도 (가벼운 모드)'; a.style.color = 'inherit';
       el.appendChild(a);
     }
     return false;
@@ -909,7 +909,7 @@ function showBootFailure(err) {
   const el = document.getElementById('err');
   if (el) {
     el.style.display = 'block';
-    el.textContent = 'Boot error: ' + (err?.message || String(err)) + (err?.cause ? ' (' + (err.cause?.message || String(err.cause)) + ')' : '');
+    el.textContent = '실행 오류: ' + (err?.message || String(err)) + (err?.cause ? ' (' + (err.cause?.message || String(err.cause)) + ')' : '');
   }
 }
 boot().catch(showBootFailure);

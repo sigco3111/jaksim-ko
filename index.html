@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- JakSim | Jakarta 3D Diorama | Created by 0xNihilist -->
-<html lang="en" data-creator="0xNihilist">
+<html lang="ko" data-creator="0xNihilist">
 <head>
 <meta charset="utf-8">
 <meta name="author" content="0xNihilist">
@@ -17,7 +17,7 @@ html:not(.css-ok) #loader>*{visibility:hidden}
 html:not(.fonts-ok) #loader .lcap{opacity:0;transition:none}
 html:not(.css-ok) #loader *{transition:none!important;animation:none!important}
 </style>
-<title>JakSim | Diorama</title>
+<title>JakSim | 자카르타 디오라마</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
@@ -27,7 +27,7 @@ html:not(.css-ok) #loader *{transition:none!important;animation:none!important}
 <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet"></noscript>
 </head>
 <body>
-<canvas id="gl" tabindex="0" data-creator="0xNihilist" aria-label="JakSim, an isometric diorama of Central Jakarta. Drag to pan, scroll to zoom, and press Q or E to rotate."></canvas>
+<canvas id="gl" tabindex="0" data-creator="0xNihilist" aria-label="자카르타 중심부의 3D 디오라마 JakSim. 드래그로 이동, 휠로 확대·축소, Q 또는 E로 회전합니다."></canvas>
 <div id="labels"></div>
 
 <header id="top" class="ui">
@@ -38,7 +38,7 @@ html:not(.css-ok) #loader *{transition:none!important;animation:none!important}
         <div class="t1 sr">JakSim</div>
         <div class="t2">
           <span id="sub">JakSim™</span>
-          <button class="ib" id="hudTog" aria-label="Hide HUD" aria-expanded="true" aria-controls="dock mini" title="Toggle HUD (U)">
+          <button class="ib" id="hudTog" aria-label="조작판 숨기기" aria-expanded="true" aria-controls="dock mini" title="조작판 표시 전환 (U)">
             <svg aria-hidden="true" width="18" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
               <path d="M1.8 8Q10 18.4 18.2 8"/>
               <g class="iris"><path d="M1.8 8Q10 -2.4 18.2 8"/><circle cx="10" cy="8" r="2.6" fill="currentColor" stroke="none"/></g>
@@ -46,14 +46,14 @@ html:not(.css-ok) #loader *{transition:none!important;animation:none!important}
             </svg>
           </button>
         </div>
-        <div id="here"><span>AREA</span><b id="hereT">Gambir</b></div>
-        <div id="coords"><span>CURSOR</span><b id="ll">-6.17540°, 106.82720°</b></div>
+        <div id="here"><span>지역</span><b id="hereT">Gambir</b></div>
+        <div id="coords"><span>커서</span><b id="ll">-6.17540°, 106.82720°</b></div>
       </div>
     </div>
   </div>
   <div id="nav">
-    <div id="scale"><span class="lbl">Scale</span><div class="bar" id="sbar"></div><span class="v" id="sval">100 m</span></div>
-    <button id="compass" aria-label="Reset view to north">
+    <div id="scale"><span class="lbl">축척</span><div class="bar" id="sbar"></div><span class="v" id="sval">100 m</span></div>
+    <button id="compass" aria-label="북쪽으로 시점 초기화">
       <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
         <g id="needle"><path d="M22 6 26 22H18z" fill="#c9f23b"/><path d="M22 38 26 22H18z" fill="rgba(255,255,255,.55)"/><text x="22" y="4.6" text-anchor="middle" font-size="6" font-family="JetBrains Mono,monospace" fill="#f6f7f2">N</text></g></svg>
     </button>
@@ -64,83 +64,83 @@ html:not(.css-ok) #loader *{transition:none!important;animation:none!important}
   <div id="dockSlide">
   <div id="dockBg" aria-hidden="true"></div>
   <svg id="dockRim" aria-hidden="true"><defs><linearGradient id="dockStrokeG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgba(255,255,255,.24)"/><stop offset="55%" stop-color="rgba(255,255,255,.10)"/><stop offset="100%" stop-color="rgba(255,255,255,.06)"/></linearGradient></defs><path id="dockRimPath" fill="none" stroke="url(#dockStrokeG)" stroke-width="1"/></svg>
-  <button class="ib" id="dockTog" aria-controls="dockMore" aria-expanded="true" aria-label="Collapse menu" title="Expand or collapse menu (M)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6L12 10L20 6 M4 13L12 17L20 13"/></svg></button>
+  <button class="ib" id="dockTog" aria-controls="dockMore" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 펼치기 또는 접기 (M)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6L12 10L20 6 M4 13L12 17L20 13"/></svg></button>
   <div class="card" id="timecard">
-    <div><div id="clock" class="mono">16:40</div><div id="phase"><span id="phaseIcon" hidden aria-hidden="true"></span><span id="phaseTxt">Afternoon</span></div></div>
-    <input id="time" type="range" min="0" max="24" step="0.01" value="8" aria-label="Time of day">
-    <button class="ib" id="play" aria-pressed="false" aria-label="Play time cycle" title="Play or pause time cycle"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path class="play-mark" d="M4 2v12l10-6Z"/><path class="pause-mark" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg></button>
-    <button class="ib" id="live" aria-pressed="false" aria-label="Sync with Jakarta time" title="Follow live Jakarta time (WIB)">LIVE</button>
+    <div><div id="clock" class="mono">16:40</div><div id="phase"><span id="phaseIcon" hidden aria-hidden="true"></span><span id="phaseTxt">오후</span></div></div>
+    <input id="time" type="range" min="0" max="24" step="0.01" value="8" aria-label="시간대">
+    <button class="ib" id="play" aria-pressed="false" aria-label="시간 흐름 재생" title="시간 흐름 재생 또는 일시 정지"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path class="play-mark" d="M4 2v12l10-6Z"/><path class="pause-mark" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg></button>
+    <button class="ib" id="live" aria-pressed="false" aria-label="자카르타 시각과 동기화" title="실시간 자카르타 시각(WIB) 따르기">실시간</button>
   </div>
   <div id="dockMore"><div id="dockBody">
   <div id="dockCity">
   <div class="row">
-    <div id="wx" role="group" aria-label="Weather" class="wx-horizon">
+    <div id="wx" role="group" aria-label="날씨" class="wx-horizon">
       <canvas id="wxCv" aria-hidden="true"></canvas>
       <div class="wx-labels">
-        <button type="button" aria-pressed="false" data-v="0" aria-label="Automatic local weather" title="Auto: passing clouds may bring local rain">Auto</button>
-        <button type="button" aria-pressed="true" data-v="1" aria-label="Clear" title="Clear skies">Clear</button>
-        <button type="button" aria-pressed="false" data-v="2" aria-label="Local rain" title="Heavy rain from nearby clouds">Rain</button>
-        <button type="button" aria-pressed="false" data-v="3" aria-label="Thunderstorm" title="Heavy rain and lightning">Storm</button>
+        <button type="button" aria-pressed="false" data-v="0" aria-label="지역 날씨 자동 설정" title="자동: 지나가는 구름에서 국지적으로 비가 올 수 있음">자동</button>
+        <button type="button" aria-pressed="true" data-v="1" aria-label="맑음" title="맑은 하늘">맑음</button>
+        <button type="button" aria-pressed="false" data-v="2" aria-label="국지성 비" title="주변 구름에서 내리는 강한 비">비</button>
+        <button type="button" aria-pressed="false" data-v="3" aria-label="뇌우" title="강한 비와 번개">뇌우</button>
       </div>
     </div>
   </div>
   <div class="row">
-    <button class="sched-btn" id="schedBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="schedCurve" aria-label="Jakarta city schedule and events" title="City schedule and Jakarta calendar events">
+    <button class="sched-btn" id="schedBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="schedCurve" aria-label="자카르타 도시 일정과 행사" title="도시 일정 및 자카르타 달력 행사">
       <span class="sched-main">
         <span id="schedIcon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9m18 11V9M6 20v-7h12v7M7 13c-3-6 5-6 5-10 0 4 8 4 5 10m-7 7v-2a2 2 0 0 1 4 0v2"/></svg></span>
-        <span id="schedLbl">Friday</span>
+        <span id="schedLbl">금요일</span>
       </span>
       <span class="sched-meta">
-        <span id="schedSub">Routine</span>
+        <span id="schedSub">평상시</span>
         <svg class="sched-arc-ico" aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 2.5A7.5 7.5 0 0 1 11.5 8a7.5 7.5 0 0 1-7 5.5"/><path d="M6.2 6.2 8.6 8l-2.4 1.8"/></svg>
       </span>
     </button>
   </div>
   <div class="row">
-    <button class="pill-tog" id="pjb" aria-pressed="false" aria-label="Switch between orthographic and perspective views" title="Switch camera projection (P)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15L12 20L22 15L17 12.5 M7 12.5L2 15 M7 14V7L12 4L17 7V14L12 17Z M7 7L12 10L17 7 M12 10V17"/></svg>
-      <span id="pjLbl">Ortho</span>
+    <button class="pill-tog" id="pjb" aria-pressed="false" aria-label="직교 투영과 원근 투영 전환" title="카메라 투영 전환 (P)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15L12 20L22 15L17 12.5 M7 12.5L2 15 M7 14V7L12 4L17 7V14L12 17Z M7 7L12 10L17 7 M12 10V17"/></svg>
+      <span id="pjLbl">직교</span>
     </button>
-    <button class="pill-tog" id="celb" aria-pressed="false" aria-label="Switch between Realism and Illustration" title="Switch visual style (C)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19H22 M4 19V11H9V19 M9 12L15 6V19 M15 10H20V19 M12 12V14 M7 6A2 2 0 1 1 3 6A2 2 0 1 1 7 6"/></svg>
-      <span id="celLbl">Realism</span>
+    <button class="pill-tog" id="celb" aria-pressed="false" aria-label="사실적 표현과 일러스트 표현 전환" title="화면 표현 방식 전환 (C)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19H22 M4 19V11H9V19 M9 12L15 6V19 M15 10H20V19 M12 12V14 M7 6A2 2 0 1 1 3 6A2 2 0 1 1 7 6"/></svg>
+      <span id="celLbl">사실적</span>
     </button>
   </div>
   <div class="row rail">
     <div class="grp">
-      <button class="ib" id="rl" aria-label="Rotate left" title="Rotate left (Q)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 2 9l5 3M2 9c8-5 20-2 20 3.5 0 3-4 5-9 5.5M6 16l3 1.5"/></svg></button>
-      <button class="ib" id="rr" aria-label="Rotate right" title="Rotate right (E)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5l5 4-5 3M22 9C14 4 2 7 2 12.5c0 3 4 5 9 5.5M18 16l-3 1.5"/></svg></button>
-      <button class="ib" id="zin" aria-label="Zoom in" title="Zoom in (+)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M8 12h8m-4-4v8"/></svg></button>
-      <button class="ib" id="zout" aria-label="Zoom out" title="Zoom out (-)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5V3m8 0v5h5m0 8h-5v5m-8 0v-5H3m6-4h6"/></svg></button>
+      <button class="ib" id="rl" aria-label="왼쪽으로 회전" title="왼쪽으로 회전 (Q)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 2 9l5 3M2 9c8-5 20-2 20 3.5 0 3-4 5-9 5.5M6 16l3 1.5"/></svg></button>
+      <button class="ib" id="rr" aria-label="오른쪽으로 회전" title="오른쪽으로 회전 (E)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5l5 4-5 3M22 9C14 4 2 7 2 12.5c0 3 4 5 9 5.5M18 16l-3 1.5"/></svg></button>
+      <button class="ib" id="zin" aria-label="확대" title="확대 (+)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M8 12h8m-4-4v8"/></svg></button>
+      <button class="ib" id="zout" aria-label="축소" title="축소 (-)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5V3m8 0v5h5m0 8h-5v5m-8 0v-5H3m6-4h6"/></svg></button>
     </div>
     <span class="sep" aria-hidden="true"></span>
     <div class="grp">
-      <button class="ib" id="lbls" aria-pressed="true" aria-label="Map labels" title="Toggle map labels"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V15H14L9 20V15H3Z M7 8H17 M7 11H13"/></svg></button>
-      <button class="ib" id="disaster-btn" aria-label="Disasters" title="Disasters" aria-controls="disaster-panel" aria-expanded="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21H2V5h6v3M5 10h.01M5 15h.01 M14 21h6l2-11-5-1-1 5 M15 2l-6 10h5l-4 10"/></svg></button>
-      <button class="ib" id="hovb" aria-pressed="false" aria-label="Inspect mode" title="Inspect buildings: hover or click (H)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15 M7 16V10L12 7L17 10V16Z M12 16V13"/></svg></button>
-      <button class="ib" id="windb" aria-pressed="false" aria-label="Wind overlay" title="Wind overlay (W)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9c4 0 3-5 .5-4M2 11h14c6 0 6-7 1-6M6 16h8c5 0 5 6 1 6M3 20h4"/></svg></button>
-      <button class="ib" id="audiob" aria-pressed="true" aria-label="City audio" title="City audio (S)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-8v12m4-15v18"/><path class="sound-on" d="M15 7v10m4-7v4"/><path class="sound-off" d="m15 9 6 6m0-6-6 6"/></svg></button>
+      <button class="ib" id="lbls" aria-pressed="true" aria-label="지도 이름표" title="지도 이름표 표시 전환"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V15H14L9 20V15H3Z M7 8H17 M7 11H13"/></svg></button>
+      <button class="ib" id="disaster-btn" aria-label="재난" title="재난" aria-controls="disaster-panel" aria-expanded="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21H2V5h6v3M5 10h.01M5 15h.01 M14 21h6l2-11-5-1-1 5 M15 2l-6 10h5l-4 10"/></svg></button>
+      <button class="ib" id="hovb" aria-pressed="false" aria-label="도시 정보 보기" title="건물 정보: 마우스를 올리거나 클릭 (H)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15 M7 16V10L12 7L17 10V16Z M12 16V13"/></svg></button>
+      <button class="ib" id="windb" aria-pressed="false" aria-label="바람 흐름 표시" title="바람 흐름 표시 (W)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9c4 0 3-5 .5-4M2 11h14c6 0 6-7 1-6M6 16h8c5 0 5 6 1 6M3 20h4"/></svg></button>
+      <button class="ib" id="audiob" aria-pressed="true" aria-label="도시 소리" title="도시 소리 (S)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-8v12m4-15v18"/><path class="sound-on" d="M15 7v10m4-7v4"/><path class="sound-off" d="m15 9 6 6m0-6-6 6"/></svg></button>
     </div>
   </div>
   </div>
   <section id="disaster-panel" aria-labelledby="disaster-title" data-view="categories" hidden>
     <div class="disaster-heading">
-      <button type="button" id="disaster-cancel" class="disaster-back-btn" aria-label="Back to city controls" title="Back to city controls (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span id="disaster-back-label">City</span></button>
-      <h2 id="disaster-title">Disasters</h2>
-      <button type="button" id="disaster-reset" aria-label="Reset city" title="Clear all disasters and restore the city"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6 M3.5 10a9 9 0 1 1 .8 6"/></svg></button>
+      <button type="button" id="disaster-cancel" class="disaster-back-btn" aria-label="도시 조작판으로 돌아가기" title="도시 조작판으로 돌아가기 (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span id="disaster-back-label">도시</span></button>
+      <h2 id="disaster-title">재난</h2>
+      <button type="button" id="disaster-reset" aria-label="도시 초기화" title="재난 효과를 지우고 도시 복원"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6 M3.5 10a9 9 0 1 1 .8 6"/></svg></button>
     </div>
-    <div id="disaster-categories" role="group" aria-label="Disaster categories">
-      <button type="button" id="disaster-cat-realistic" data-category="realistic" aria-label="Realistic disasters: Real-world natural and kinetic forces">
+    <div id="disaster-categories" role="group" aria-label="재난 분류">
+      <button type="button" id="disaster-cat-realistic" data-category="realistic" aria-label="현실 기반 재난: 자연 현상과 물리적 충격">
         <span class="disaster-cat-ovl" aria-hidden="true">
           <svg class="ovl-base" viewBox="0 0 64 64"><circle cx="32" cy="32" r="19.5" fill="currentColor" stroke="none" mask="url(#dis-earth-cut)"/></svg>
           <svg class="ovl-lit" viewBox="0 0 64 64"><circle cx="32" cy="32" r="19.5" fill="currentColor" stroke="none" mask="url(#dis-earth-cut)"/></svg>
         </span>
-        <span class="disaster-cat-copy"><span class="disaster-cat-name">Realistic</span><span class="disaster-cat-sub">Real-world natural &amp; kinetic forces</span></span>
+        <span class="disaster-cat-copy"><span class="disaster-cat-name">현실 기반</span><span class="disaster-cat-sub">자연 현상과 물리적 충격</span></span>
       </button>
-      <button type="button" id="disaster-cat-scifi" data-category="scifi" aria-label="Sci-Fi disasters: Anomalies and threats beyond physics">
+      <button type="button" id="disaster-cat-scifi" data-category="scifi" aria-label="공상과학 재난: 가상의 이상 현상">
         <span class="disaster-cat-ovl" aria-hidden="true">
           <svg class="ovl-base" viewBox="0 0 64 64"><path d="M 7.2 32 A 24.8 7.6 0 0 1 56.8 32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" mask="url(#dis-ring-back-cut)" transform="rotate(-28 32 32)"/><circle cx="32" cy="32" r="10.8" fill="currentColor" stroke="none" mask="url(#dis-core-front-cut)"/><path d="M 7.2 32 A 24.8 7.6 0 0 0 56.8 32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" transform="rotate(-28 32 32)"/></svg>
           <svg class="ovl-lit" viewBox="0 0 64 64"><path d="M 7.2 32 A 24.8 7.6 0 0 1 56.8 32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" mask="url(#dis-ring-back-cut)" transform="rotate(-28 32 32)"/><circle cx="32" cy="32" r="10.8" fill="currentColor" stroke="none" mask="url(#dis-core-front-cut)"/><path d="M 7.2 32 A 24.8 7.6 0 0 0 56.8 32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" transform="rotate(-28 32 32)"/></svg>
         </span>
-        <span class="disaster-cat-copy"><span class="disaster-cat-name">Sci-Fi</span><span class="disaster-cat-sub">Anomalies &amp; threats beyond physics</span></span>
+        <span class="disaster-cat-copy"><span class="disaster-cat-name">공상과학</span><span class="disaster-cat-sub">가상의 이상 현상</span></span>
       </button>
       <svg class="disaster-cat-channel" viewBox="0 0 296 108" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -158,10 +158,10 @@ html:not(.css-ok) #loader *{transition:none!important;animation:none!important}
         <path class="seam-lit seam-sci" vector-effect="non-scaling-stroke" pathLength="100" d="M 141 107.2 Q 133.8 107.2 133.8 100 L 133.8 98 C 133.8 66 171.8 42 171.8 10 L 171.8 8.5 Q 171.8 .8 179 .8"/>
       </svg>
     </div>
-    <div id="disaster-families" role="tablist" aria-label="Disaster types" hidden>
+    <div id="disaster-families" role="tablist" aria-label="재난 유형" hidden>
       <button type="button" id="disaster-meteor" role="tab" data-category="realistic" data-family="meteor" aria-controls="disaster-sizes" aria-selected="true" aria-expanded="true">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 16 3-6 6-1 4 5-2 6-7 2Z M5 10l7-7m2 4 5-5m-4 12 7-7 M6 15l2 2"/></svg>
-        <span>Meteor</span>
+        <span>운석</span>
       </button>
       <button type="button" id="disaster-nuclear" role="tab" data-category="realistic" data-family="nuclear" aria-controls="disaster-sizes" aria-selected="false" aria-expanded="false">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 13c-7 0-7-8-2-8 2-4 10-4 12 0 5 0 5 8-2 8M6 21c4-2 4-6 3-10m6 0c-1 4-1 8 3 10M4 17q8-3 16 0"/></svg>
@@ -169,26 +169,26 @@ html:not(.css-ok) #loader *{transition:none!important;animation:none!important}
       </button>
       <button type="button" id="disaster-quake" role="tab" data-category="realistic" data-family="quake" aria-controls="disaster-sizes" aria-selected="false" aria-expanded="false">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17h8l1.5 2.5L13 15l1.5 3H22 M4 17V9l3-1.5L10 9v8 M14.5 15.5l2.6-8.7 3.4 1-2.3 7.7 M1.5 6.5l1.5-1 M21.5 4l-1.5 1.2"/></svg>
-        <span>Earthquake</span>
+        <span>지진</span>
       </button>
       <button type="button" id="disaster-alien" role="tab" data-category="scifi" data-family="alien" aria-controls="disaster-sizes" aria-selected="false" aria-expanded="false" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6.4" rx="4.4" ry="3.8"/><circle cx="12" cy="7.2" r="1.2" fill="currentColor" stroke="none"/><path d="M9.6 9.8C6.9 13.4 6.2 17 4.4 21M12 10.2V21M14.4 9.8c2.7 3.6 3.4 7.2 5.2 11.2"/></svg>
-        <span>Void Tripod</span>
+        <span>공허의 삼각 보행체</span>
       </button>
     </div>
     <div id="disaster-deck" hidden>
-      <div id="disaster-sizes" role="tabpanel" aria-label="Meteor size" data-family="meteor" hidden>
-        <button type="button" data-size="kecil" aria-label="Small" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="translate(12 12) scale(.70) translate(-12 -12)"><path d="m12 11-8-6 5 7-3-1 7 5"/><path class="meteor-rock" d="m12 12 4-2 4 3 1 4-3 4-5-1-3-4Z"/></g></svg><span class="dis-row-name">Small</span><span class="meteor-diameter"></span></button>
-        <button type="button" data-size="besar" aria-label="Large" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="translate(12 12) scale(.90) translate(-12 -12)"><path d="m12 11-8-6 5 7-3-1 7 5"/><path class="meteor-rock" d="m12 12 4-2 4 3 1 4-3 4-5-1-3-4Z"/></g></svg><span class="dis-row-name">Large</span><span class="meteor-diameter"></span></button>
-        <button type="button" data-size="raksasa" aria-label="Giant" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 11-8-6 5 7-3-1 7 5"/><path class="meteor-rock" d="m12 12 4-2 4 3 1 4-3 4-5-1-3-4Z"/></svg><span class="dis-row-name">Giant</span><span class="meteor-diameter"></span></button>
+      <div id="disaster-sizes" role="tabpanel" aria-label="운석 크기" data-family="meteor" hidden>
+        <button type="button" data-size="kecil" aria-label="소형" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="translate(12 12) scale(.70) translate(-12 -12)"><path d="m12 11-8-6 5 7-3-1 7 5"/><path class="meteor-rock" d="m12 12 4-2 4 3 1 4-3 4-5-1-3-4Z"/></g></svg><span class="dis-row-name">소형</span><span class="meteor-diameter"></span></button>
+        <button type="button" data-size="besar" aria-label="대형" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="translate(12 12) scale(.90) translate(-12 -12)"><path d="m12 11-8-6 5 7-3-1 7 5"/><path class="meteor-rock" d="m12 12 4-2 4 3 1 4-3 4-5-1-3-4Z"/></g></svg><span class="dis-row-name">대형</span><span class="meteor-diameter"></span></button>
+        <button type="button" data-size="raksasa" aria-label="초대형" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 11-8-6 5 7-3-1 7 5"/><path class="meteor-rock" d="m12 12 4-2 4 3 1 4-3 4-5-1-3-4Z"/></svg><span class="dis-row-name">초대형</span><span class="meteor-diameter"></span></button>
         <button type="button" data-size="localized" aria-label="Localized" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 13c-7 0-7-8-2-8 2-4 10-4 12 0 5 0 5 8-2 8M6 21c4-2 4-6 3-10m6 0c-1 4-1 8 3 10M4 17q8-3 16 0"/></svg><span class="dis-row-name">Localized</span><span class="meteor-diameter">Class I</span></button>
         <button type="button" data-size="regional" aria-label="Regional" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 13c-7 0-7-8-2-8 2-4 10-4 12 0 5 0 5 8-2 8M6 21c4-2 4-6 3-10m6 0c-1 4-1 8 3 10M4 17q8-3 16 0"/></svg><span class="dis-row-name">Regional</span><span class="meteor-diameter">Class II</span></button>
-        <button type="button" data-size="crustal" aria-label="Crustal fault" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h8l-2 5 3 1-2 6H2Z M22 7h-7l-2 5 3 1-2 6h8Z M7 3l1.5 2 M13 2l-1 2"/></svg><span class="dis-row-name">Crustal</span><span class="meteor-diameter">Fault</span></button>
-        <button type="button" data-size="megathrust" aria-label="Megathrust" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10h5q5 0 14 9l-3 3c-6-5-8-8-12-8H2Z M13 8l9-3v7h-4Z M5 3l1.5 3 M11 2l-1 3"/></svg><span class="dis-row-name">Megathrust</span><span class="meteor-diameter">Subduction</span></button>
-        <button type="button" data-size="intraslab" aria-label="Intraslab" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20 M2 8h4l3 2 M2 12h3l2 2 M18 10l4 3 M9 20a7 7 0 0 0 12-4"/><circle cx="14" cy="15" r="3"/></svg><span class="dis-row-name">Intraslab</span><span class="meteor-diameter">Deep</span></button>
-        <button type="button" data-size="colossus" aria-label="Colossus" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="translate(12 12) scale(.86) translate(-12 -12)"><ellipse cx="12" cy="6.2" rx="4.2" ry="3.6"/><circle cx="12" cy="6.9" r="1.2" fill="currentColor" stroke="none"/><path d="M9.6 9.6C7 13.5 6.4 17 4.6 21M12 10v11M14.4 9.6c2.6 3.9 3.2 7.4 5 11.4"/></g></svg><span class="dis-row-name">Colossus</span><span class="meteor-diameter">200 m</span></button>
-        <button type="button" data-size="titan" aria-label="Titan" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6.2" rx="4.6" ry="4"/><circle cx="12" cy="7.1" r="1.4" fill="currentColor" stroke="none"/><path d="M9.4 9.8C6.6 13.5 6 17.2 4 21.5M12 10.3v11.2M14.6 9.8c2.8 3.7 3.4 7.4 5.4 11.7M8.5 8.5l-1.8 1.5M15.5 8.5l1.8 1.5"/></svg><span class="dis-row-name">Titan</span><span class="meteor-diameter">450 m</span></button>
-        <button type="button" data-size="incursion" aria-label="Titan Incursion" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.8" rx="3.4" ry="2.9"/><path d="M10.2 8.5 8 19M12 8.7V19M13.8 8.5 16 19"/><circle cx="5.2" cy="9.2" r="2.1"/><path d="M4.3 11.3 2.5 20M6.1 11.3 7.4 20"/><circle cx="18.8" cy="9.2" r="2.1"/><path d="M17.9 11.3 16.6 20M19.7 11.3 21.5 20"/></svg><span class="dis-row-name">Incursion</span><span class="meteor-diameter">3× 450 m</span></button>
+        <button type="button" data-size="crustal" aria-label="지각 단층" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h8l-2 5 3 1-2 6H2Z M22 7h-7l-2 5 3 1-2 6h8Z M7 3l1.5 2 M13 2l-1 2"/></svg><span class="dis-row-name">지각 단층</span><span class="meteor-diameter">단층</span></button>
+        <button type="button" data-size="megathrust" aria-label="거대 역단층" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10h5q5 0 14 9l-3 3c-6-5-8-8-12-8H2Z M13 8l9-3v7h-4Z M5 3l1.5 3 M11 2l-1 3"/></svg><span class="dis-row-name">거대 역단층</span><span class="meteor-diameter">섭입대</span></button>
+        <button type="button" data-size="intraslab" aria-label="판 내부 지진" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20 M2 8h4l3 2 M2 12h3l2 2 M18 10l4 3 M9 20a7 7 0 0 0 12-4"/><circle cx="14" cy="15" r="3"/></svg><span class="dis-row-name">판 내부 지진</span><span class="meteor-diameter">심층</span></button>
+        <button type="button" data-size="colossus" aria-label="콜로서스" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="translate(12 12) scale(.86) translate(-12 -12)"><ellipse cx="12" cy="6.2" rx="4.2" ry="3.6"/><circle cx="12" cy="6.9" r="1.2" fill="currentColor" stroke="none"/><path d="M9.6 9.6C7 13.5 6.4 17 4.6 21M12 10v11M14.4 9.6c2.6 3.9 3.2 7.4 5 11.4"/></g></svg><span class="dis-row-name">콜로서스</span><span class="meteor-diameter">200 m</span></button>
+        <button type="button" data-size="titan" aria-label="타이탄" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6.2" rx="4.6" ry="4"/><circle cx="12" cy="7.1" r="1.4" fill="currentColor" stroke="none"/><path d="M9.4 9.8C6.6 13.5 6 17.2 4 21.5M12 10.3v11.2M14.6 9.8c2.8 3.7 3.4 7.4 5.4 11.7M8.5 8.5l-1.8 1.5M15.5 8.5l1.8 1.5"/></svg><span class="dis-row-name">타이탄</span><span class="meteor-diameter">450 m</span></button>
+        <button type="button" data-size="incursion" aria-label="타이탄 침입" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.8" rx="3.4" ry="2.9"/><path d="M10.2 8.5 8 19M12 8.7V19M13.8 8.5 16 19"/><circle cx="5.2" cy="9.2" r="2.1"/><path d="M4.3 11.3 2.5 20M6.1 11.3 7.4 20"/><circle cx="18.8" cy="9.2" r="2.1"/><path d="M17.9 11.3 16.6 20M19.7 11.3 21.5 20"/></svg><span class="dis-row-name">침입</span><span class="meteor-diameter">3× 450 m</span></button>
       </div>
       <aside id="disaster-tele" aria-hidden="true">
         <canvas id="disaster-tele-canvas" width="144" height="128"></canvas>
@@ -204,21 +204,22 @@ html:not(.css-ok) #loader *{transition:none!important;animation:none!important}
   </div>
 </div>
 
-<div id="schedCurve" class="ui" role="listbox" aria-label="Jakarta city schedule and events" hidden></div>
+<div id="schedCurve" class="ui" role="listbox" aria-label="자카르타 도시 일정과 행사" hidden></div>
 
-<div id="mini" class="ui glass"><canvas id="mm" width="240" height="240" aria-label="Minimap, click to move the camera"></canvas><div class="lbl"><span>Map</span><span>N ↑</span></div></div>
+<div id="mini" class="ui glass"><canvas id="mm" width="240" height="240" aria-label="미니맵. 클릭하여 시점 이동"></canvas><div class="lbl"><span>지도</span><span>N ↑</span></div></div>
 
 <div id="tipwrap"><div id="tip"></div></div>
-<div id="loader" lang="id"><canvas id="lmap" aria-hidden="true"></canvas><div class="lcap"><div class="llogo"><div class="lartw"><svg class="lart" viewBox="0 0 400 170" aria-hidden="true">
+<div id="loader" lang="ko"><canvas id="lmap" aria-hidden="true"></canvas><div class="lcap"><div class="llogo"><div class="lartw"><svg class="lart" viewBox="0 0 400 170" aria-hidden="true">
 <path class="gnd" d="M8 150H392"/>
 <path class="sky" d="M18 150V124H30V108H42V128H52V96H66V114H76V84H86V72H92V84H102V120H114V102H126V126H138V112H150V150"/>
 <path class="sky" d="M250 150V126H262V98H272V62H280V56H286V62H292V108H304V90H316V118H326V76H338V104H350V122H362V110H374V128H384V150"/>
 <path class="tree" d="M24 150v-6a7 7 0 1 1 6-11a6 6 0 1 1 10 4a6 6 0 0 1-4 13M58 150v-5a8 8 0 1 1 9-10a7 7 0 1 1 9 9a5 5 0 0 1-6 6M118 150v-5a6 6 0 1 1 7-8a6 6 0 1 1 8 7a4 4 0 0 1-4 6M140 150v-4a5 5 0 1 1 7-5a4 4 0 1 1 3 9"/>
 <path class="tree" d="M258 150v-4a5 5 0 1 1 7-6a5 5 0 1 1 6 7a4 4 0 0 1-4 3M300 150v-6a8 8 0 1 1 9-10a7 7 0 1 1 9 10a5 5 0 0 1-6 6M342 150v-5a7 7 0 1 1 8-9a6 6 0 1 1 8 8a4 4 0 0 1-5 6M372 150v-4a5 5 0 1 1 6-6a5 5 0 1 1 5 8"/>
 <path class="mon" d="M146 150L158 138H242L254 150M164 138L172 128H228L236 138M193.5 128L196.6 42H203.4L206.5 128M191 42L194 37H206L209 42"/>
-</svg><svg class="lflame" viewBox="0 0 400 170" aria-hidden="true"><path d="M200 13C195.5 20 193.6 26.5 196.4 33.5H203.6C206.4 26.5 204.5 20 200 13Z"/></svg></div><div class="lt" role="img" aria-label="JakSim">JakSim</div></div><div class="ls">Jakarta<span class="sep">⁕</span>Diorama</div><div class="lpw"><span id="lpct">0%</span></div><div class="bar"><div id="lbar"></div></div><div class="lmeta"><span id="lquip" aria-hidden="true">Membuka peta Jakarta…</span></div><div id="ltxt" class="sr" role="status" aria-live="polite">Memuat data OSM…</div></div></div>
-<a id="creator" href="https://github.com/alexandephilia/JakSim" target="_blank" rel="noopener">0xNihilist · Creator</a>
+</svg><svg class="lflame" viewBox="0 0 400 170" aria-hidden="true"><path d="M200 13C195.5 20 193.6 26.5 196.4 33.5H203.6C206.4 26.5 204.5 20 200 13Z"/></svg></div><div class="lt" role="img" aria-label="JakSim">JakSim</div></div><div class="ls">자카르타<span class="sep">⁕</span>디오라마</div><div class="lpw"><span id="lpct">0%</span></div><div class="bar"><div id="lbar"></div></div><div class="lmeta"><span id="lquip" aria-hidden="true">자카르타 지도를 여는 중…</span></div><div id="ltxt" class="sr" role="status" aria-live="polite">Memuat data OSM…</div></div></div>
+<a id="creator" href="https://github.com/alexandephilia/JakSim" target="_blank" rel="noopener">0xNihilist · 원작자</a>
 <div id="err"></div>
+<div id="ko-attribution" lang="ko" style="position:fixed;bottom:4px;left:8px;z-index:5;font:11px/1.3 system-ui,sans-serif;color:#eee;background:#181818dd;border-radius:4px;padding:2px 5px"><a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap 기여자</a> · <a href="./credits/" style="color:inherit">데이터·음원 출처</a></div>
 
 <script type="module" src="/src/main.js"></script>
 </body>

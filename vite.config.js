@@ -454,7 +454,8 @@ export default defineConfig({
           /* Automatic graph-driven Stage-1 regional splitting: any landmark/streetscape file reachable ONLY from
              stage1-central, stage1-west, stage1-south, or non-boot combinations stays out of Frame-1 `landmarks-core`! */
           if (id.includes('/src/world/landmarks/') || id.includes('/src/world/streetscape/')) {
-            const regionMask = (modId, seen = new Set()) => {
+            const seen = new Set();
+            const regionMask = (modId) => {
               if (seen.has(modId)) return 0;
               if (modId.includes('/src/world/landmarks/stage1-central')) return 1;
               if (modId.includes('/src/world/landmarks/stage1-west')) return 2;

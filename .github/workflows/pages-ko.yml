@@ -26,6 +26,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run compile:world -- --if-stale && node scripts/compile-sim-semantics.mjs
       - run: npm run build -- --base="/${GITHUB_REPOSITORY#*/}/"
       - run: |
           test -s dist/index.html && test -s dist/asset-manifest.json && test -s dist/credits/index.html

@@ -71,7 +71,7 @@ async function fetchOsmOffThread(url, skipWorkerClone = false, onMetric = null, 
 
 export async function initOsmData(ctx) {
   const { $, CFG, LMAP, loaderSet, tick0 } = ctx;
-  loaderSet('Memuat data OSM…', 0.05);
+  loaderSet('OSM 데이터 불러오는 중…', 0.05);
   await tick0();
 
   await assetManager.init(import.meta.env?.BASE_URL || '/');

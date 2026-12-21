@@ -207,6 +207,7 @@ async function boot() {
     state: { hydrationDone: false, presentationReady: false, _loopFaultCount: 0 },
     worldContext: createWorldContext({ hour: 9.0, dayMode: 'work' }),
     resources: createResourceRegistry(),
+    assetManager,
     _bootCleanups: [],
     /* Boot scratch no deferred (west/south) region reads: mobile frees it at hydration instead of waiting for both regions. */
     _bootCleanupsEarly: [],

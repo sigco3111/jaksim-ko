@@ -11,8 +11,10 @@
  *   and runs bounded LRU garbage collection ONLY on unreferenced stale hashed assets.
  */
 
-const IMMUTABLE_CACHE = 'jaksim-immutable-v1';
-const SHELL_CACHE = 'jaksim-shell-v1';
+const SCOPE = new URL(self.registration.scope).pathname;
+const localPath = pathname => pathname.startsWith(SCOPE) ? '/' + pathname.slice(SCOPE.length) : pathname;
+const IMMUTABLE_CACHE = 'jaksim-immutable-v1:' + SCOPE;
+const SHELL_CACHE = 'jaksim-shell-v1:' + SCOPE;
 const MAX_IMMUTABLE_ENTRIES = 600;
 
 /** @type {Map<string, Set<string>>} clientId -> Set of pinned immutable pathnames */
@@ -88,7 +90,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.searchParams.get('nocache') === '1') return;
 
-  const pathname = url.pathname;
+  const pathname = localPath(url.pathname);
 
   // 1) Verified content-addressed immutable assets: strictly CACHE-FIRST (with MIME poisoning self-heal)
   if (isContentAddressedImmutable(pathname)) {
@@ -177,7 +179,7 @@ async function runBoundedGc(evictLimit = 64) {
     for (let i = 0; i < keys.length && removed < evictLimit; i++) {
       let pathname = '';
       try { pathname = new URL(keys[i].url).pathname; } catch (_) {}
-      if (pathname.startsWith('/assets/static/') && !pinned.has(pathname)) {
+      if (localPath(pathname).startsWith('/assets/static/') && !pinned.has(pathname)) {
         const ok = await cache.delete(keys[i]);
         if (ok) removed++;
       }
